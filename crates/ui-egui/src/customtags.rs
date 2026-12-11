@@ -154,8 +154,10 @@ impl Dialog {
                             self.list.swap(i, i + 1);
                             self.selected = Some(Selected::Custom(i + 1));
                         }
-                        let remove_label =
-                            sel.and_then(|i| self.list.get(i)).map(|tag| format!("Remove {}", tag.name)).unwrap_or_else(|| "Remove tag".to_string());
+                        let remove_label = sel
+                            .and_then(|i| self.list.get(i))
+                            .map(|tag| crate::i18n::format_message_id("ui.remove_name", &[("name", &tag.name)]))
+                            .unwrap_or_else(|| crate::tl_id!("ui.remove_tag").to_string());
                         // i18n-exempt: icon glyph; the accessible name is assigned below.
                         let remove = ui.add_enabled(can_remove, egui::Button::new("×"));
                         remove.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, can_remove, remove_label.clone()));
@@ -172,8 +174,7 @@ impl Dialog {
 
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
-                    // i18n-exempt: temporary English labels pending catalog entries for this new dialog.
-                    if ui.button("New Tag...").clicked() {
+                    if ui.button(crate::tl_id!("ui.new_tag_ellipsis")).clicked() {
                         self.sub = Some(SubDialog::New(TagEditor::default()));
                     }
                     let can_modify = match self.selected {
@@ -181,8 +182,7 @@ impl Dialog {
                         Some(Selected::Custom(i)) => i < self.list.len(),
                         None => false,
                     };
-                    // i18n-exempt: temporary English labels pending catalog entries for this new dialog.
-                    if ui.add_enabled(can_modify, egui::Button::new("Modify Tag...")).clicked() {
+                    if ui.add_enabled(can_modify, egui::Button::new(crate::tl_id!("ui.modify_tag_ellipsis"))).clicked() {
                         match self.selected {
                             Some(Selected::Custom(i)) if i < self.list.len() => {
                                 self.sub = Some(SubDialog::Modify(i, TagEditor::from_tag(&self.list[i])));
@@ -225,8 +225,8 @@ impl Dialog {
         if let Some(mut sub) = self.sub.take() {
             let mut keep_sub = true;
             let (title, editor, edit_idx) = match &mut sub {
-                SubDialog::New(ed) => ("New Tag", ed, None),
-                SubDialog::Modify(idx, ed) => ("Modify Tag", ed, Some(*idx)),
+                SubDialog::New(ed) => (crate::tl_id!("ui.new_tag"), ed, None),
+                SubDialog::Modify(idx, ed) => (crate::tl_id!("ui.modify_tag"), ed, Some(*idx)),
             };
             let mut sub_win_open = true;
             egui::Window::new(title)
@@ -241,17 +241,15 @@ impl Dialog {
                 .show(ctx, |ui| {
                     stay_above(ui, backdrop);
                     modal_title(ui, t, title);
-                    // i18n-exempt: temporary English labels pending catalog entries for this new dialog.
-                    let name_label = ui.label("Display name:");
+                    let name_label = ui.label(crate::tl_id!("ui.display_name"));
                     ui.add(egui::TextEdit::singleline(&mut editor.name).desired_width(f32::INFINITY)).labelled_by(name_label.id);
                     ui.add_space(6.0);
 
                     ui.horizontal(|ui| {
                         // Symbol popup button
                         ui.vertical(|ui| {
-                            // i18n-exempt: temporary English labels pending catalog entries for this new dialog.
-                            ui.label("Symbol:");
-                            let resp = picker(ui, 64.0, "Symbol", t, |painter, rect| {
+                            ui.label(format!("{}:", crate::tl_id!("ui.symbol")));
+                            let resp = picker(ui, 64.0, crate::tl_id!("ui.symbol"), t, |painter, rect| {
                                 crate::ribbon::paint_symbol(
                                     painter,
                                     egui::Rect::from_center_size(rect.center() - vec2(5.0, 0.0), vec2(18.0, 18.0)),
@@ -275,10 +273,9 @@ impl Dialog {
 
                         // Font Color popup button
                         ui.vertical(|ui| {
-                            // i18n-exempt: temporary English labels pending catalog entries for this new dialog.
-                            ui.label("Font Color:");
+                            ui.label(format!("{}:", crate::tl_id!("ui.font_colour")));
                             let colour_name = crate::tl!(editor.color.label()).to_string();
-                            let resp = picker(ui, 108.0, "Font Color", t, |painter, rect| {
+                            let resp = picker(ui, 108.0, crate::tl_id!("ui.font_colour"), t, |painter, rect| {
                                 let swatch = egui::Rect::from_min_size(rect.left_center() + vec2(6.0, -6.0), vec2(12.0, 12.0));
                                 painter.rect_filled(swatch, 2.0, colour_of(painter.ctx(), editor.color));
                                 painter.text(
@@ -302,10 +299,9 @@ impl Dialog {
 
                         // Highlight Color popup button
                         ui.vertical(|ui| {
-                            // i18n-exempt: temporary English labels pending catalog entries for this new dialog.
-                            ui.label("Highlight Color:");
+                            ui.label(format!("{}:", crate::tl_id!("ui.highlight_colors")));
                             let hl_name = editor.highlight.map_or_else(|| "None".to_string(), |c| crate::tl!(c.label()).to_string());
-                            let resp = picker(ui, 108.0, "Highlight Color", t, |painter, rect| {
+                            let resp = picker(ui, 108.0, crate::tl_id!("ui.highlight_colors"), t, |painter, rect| {
                                 let swatch = egui::Rect::from_min_size(rect.left_center() + vec2(6.0, -6.0), vec2(12.0, 12.0));
                                 if let Some(hl) = editor.highlight {
                                     painter.rect_filled(swatch, 2.0, colour_of(painter.ctx(), hl));
@@ -334,11 +330,10 @@ impl Dialog {
                     });
 
                     ui.add_space(6.0);
-                    // i18n-exempt: temporary English labels pending catalog entries for this new dialog.
-                    ui.label("Preview:");
+                    ui.label(crate::tl_id!("ui.preview"));
                     egui::Frame::group(ui.style()).show(ui, |ui| {
                         ui.set_width(ui.available_width());
-                        let preview_name = if editor.name.trim().is_empty() { "Undefined" } else { editor.name.trim() };
+                        let preview_name = if editor.name.trim().is_empty() { crate::tl_id!("ui.untitled_page") } else { editor.name.trim() };
                         let mut text = egui::RichText::new(format!("{}  {}", editor.symbol, preview_name)).color(colour_of(ui.ctx(), editor.color));
                         if let Some(hl) = editor.highlight {
                             text = text.background_color(colour_of(ui.ctx(), hl));

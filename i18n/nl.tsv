@@ -2380,3 +2380,9 @@
 @id	ui.file_share	Delen
 @id	ui.file_export	Exporteren
 @id	ui.file_about	Over
+@id	ui.new_tag	Nieuwe tag
+@id	ui.new_tag_ellipsis	Nieuwe tag...
+@id	ui.modify_tag	Tag wijzigen
+@id	ui.modify_tag_ellipsis	Tag wijzigen...
+@id	ui.display_name	Weergavenaam:
+@id	ui.remove_tag	Tag verwijderen

@@ -2380,3 +2380,9 @@
 @id	ui.file_share	공유
 @id	ui.file_export	내보내기
 @id	ui.file_about	프로그램 정보
+@id	ui.new_tag	? ??
+@id	ui.new_tag_ellipsis	? ??...
+@id	ui.modify_tag	?? ??
+@id	ui.modify_tag_ellipsis	?? ??...
+@id	ui.display_name	?? ??:
+@id	ui.remove_tag	?? ??

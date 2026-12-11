@@ -2380,3 +2380,9 @@
 @id	ui.file_share	Megosztás
 @id	ui.file_export	Exportálás
 @id	ui.file_about	Névjegy
+@id	ui.new_tag	?j c?mke
+@id	ui.new_tag_ellipsis	?j c?mke...
+@id	ui.modify_tag	C?mke m?dos?t?sa
+@id	ui.modify_tag_ellipsis	C?mke m?dos?t?sa...
+@id	ui.display_name	Megjelen?t?si n?v:
+@id	ui.remove_tag	C?mke elt?vol?t?sa

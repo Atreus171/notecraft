@@ -7293,6 +7293,11 @@ impl NoteCraftApp {
         let has_kids = if pages { !node.children.is_empty() } else { node.children.iter().any(|c| c.info.kind != NodeKind::Page) };
         let open = self.open.contains(&node.path);
         let page = node.info.kind == NodeKind::Page;
+        let shown_title = if page && node.info.title == notecraft_store::tree::UNTITLED_PAGE {
+            crate::tl_id!("ui.untitled_page").to_string()
+        } else {
+            node.info.title.clone()
+        };
         let selected = self.selected.as_deref() == Some(node.path.as_path());
         let active_section = node.info.kind == NodeKind::Section && self.selected.as_ref().is_some_and(|p| p.starts_with(&node.path));
         // A page picked with others shows as chosen too (issue #533).
@@ -7322,7 +7327,7 @@ impl NoteCraftApp {
         let chevron_rect = egui::Rect::from_min_size(egui::pos2(x0, rect.min.y), vec2(19.0, ROW_HEIGHT));
         if has_kids {
             let disclosure = ui.interact(chevron_rect, resp.id.with("disclosure"), Sense::click());
-            let title = &[("title", node.info.title.as_str())];
+            let title = &[("title", shown_title.as_str())];
             let label = if open {
                 crate::i18n::format_message_id("ui.collapse_navigation_node", title)
             } else {
@@ -7390,8 +7395,8 @@ impl NoteCraftApp {
         let label = if node.info.kind == NodeKind::Page { node.info.format.map(|f| crate::tl!(f.short())) } else { None };
         let label_width = label.map(|l| text_width(ui, l, 10.5) + ROW_LABEL_GAP);
         let width_of_title = |text: &str| crate::bidi::line_width(ui, text, font_size, None);
-        let (show_label, name_room) = row_name_room(width_of_title(&node.info.title), label_width, room);
-        let name = fit_with(&width_of_title, &node.info.title, name_room);
+        let (show_label, name_room) = row_name_room(width_of_title(&shown_title), label_width, room);
+        let name = fit_with(&width_of_title, &shown_title, name_room);
         let text_clip = egui::Rect::from_min_max(rect.min, egui::pos2(text_pos.x + name_room + 1.0, rect.max.y));
         // The tree is on screen all the time, so this is the most visible place the words
         // of an Arabic name would come out backwards. Each row's name decides its own
@@ -7416,7 +7421,7 @@ impl NoteCraftApp {
             painter.text(plus_rect.center(), Align2::CENTER_CENTER, "+", egui::FontId::proportional(16.0), t.strong);
         }
         let enabled = ui.is_enabled();
-        let spoken = if unread { crate::i18n::format_message_id("ui.title_unread", &[("title", &node.info.title)]) } else { node.info.title.clone() };
+        let spoken = if unread { crate::i18n::format_message_id("ui.title_unread", &[("title", &shown_title)]) } else { shown_title.clone() };
         resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, enabled, active, &spoken));
         if selected || (!pages && active_section) {
             let last = ui.id().with("revealed-navigation-row");
@@ -7433,7 +7438,7 @@ impl NoteCraftApp {
         }
         let tooltip = format!("{spoken}\n{}", self.shown(&node.path));
         let resp = resp.on_hover_text(tooltip.clone());
-        if resp.has_focus() && name != node.info.title {
+        if resp.has_focus() && name != shown_title {
             egui::Tooltip::for_widget(&resp).show(|ui| {
                 ui.label(tooltip);
             });

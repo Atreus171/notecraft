@@ -35,6 +35,8 @@ const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "Jun
 const PT_BR_WEEKDAYS: [&str; 7] = ["quinta-feira", "sexta-feira", "sábado", "domingo", "segunda-feira", "terça-feira", "quarta-feira"];
 const PT_BR_MONTHS: [&str; 12] =
     ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const WEEKDAY_ABBREVIATIONS: [&str; 7] = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
+const PT_BR_WEEKDAY_ABBREVIATIONS: [&str; 7] = ["qui", "sex", "sáb", "dom", "seg", "ter", "qua"];
 
 fn portuguese_brazilian(locale: &str) -> bool {
     locale.eq_ignore_ascii_case("pt-br") || locale.eq_ignore_ascii_case("pt_br") || locale.eq_ignore_ascii_case("pt")
@@ -280,6 +282,7 @@ mod tests {
         assert_eq!(long_from_iso_for(iso, "pt-BR").as_deref(), Some("sexta-feira, 11 de dezembro de 2026, 10:00"));
         let stamp = parse_stamp("sexta-feira, 11 de dezembro de 2026, 10:00").expect("PT-BR stamp");
         assert_eq!(format_stamp_for(stamp, "pt-BR"), "sexta-feira, 11 de dezembro de 2026, 10:00");
+        assert_eq!(format_date_pattern_for("%a %A %b %B", (2026, 12, 12), "pt-BR").as_deref(), Some("sáb sábado dez dezembro"));
     }
 
     #[test]
@@ -438,8 +441,11 @@ pub fn format_date_pattern_for(pattern: &str, (y, m, d): (i64, u32, u32), locale
     if civil_from_days(day) != (y, m, d) {
         return None;
     }
-    let (weekdays, months) = if portuguese_brazilian(locale) { (&PT_BR_WEEKDAYS, &PT_BR_MONTHS) } else { (&WEEKDAYS, &MONTHS) };
+    let pt_br = portuguese_brazilian(locale);
+    let (weekdays, months) = if pt_br { (&PT_BR_WEEKDAYS, &PT_BR_MONTHS) } else { (&WEEKDAYS, &MONTHS) };
+    let abbreviations = if pt_br { &PT_BR_WEEKDAY_ABBREVIATIONS } else { &WEEKDAY_ABBREVIATIONS };
     let weekday = weekdays.get(day.rem_euclid(7) as usize)?;
+    let weekday_abbreviation = abbreviations.get(day.rem_euclid(7) as usize)?;
     let month = months.get(usize::try_from(m.checked_sub(1)?).ok()?)?;
     format_pattern(pattern, |code| {
         Some(match code {
@@ -449,7 +455,7 @@ pub fn format_date_pattern_for(pattern: &str, (y, m, d): (i64, u32, u32), locale
             'd' => format!("{d:02}"),
             'e' => format!("{d:2}"),
             'A' => (*weekday).to_owned(),
-            'a' => weekday.get(..3)?.to_owned(),
+            'a' => (*weekday_abbreviation).to_owned(),
             'B' => (*month).to_owned(),
             'b' => month.get(..3)?.to_owned(),
             _ => return None,

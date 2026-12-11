@@ -4416,7 +4416,7 @@ fn paper_size_gives_a_page_a_sheet_and_auto_takes_it_away() {
 /// removed the line keeps its words.
 #[test]
 fn customize_tags_makes_a_tag_that_goes_on_a_line() {
-    let (_t, mut app, s) = sample_app("ui-custom-tags");
+    let (_t, mut app, s) = sample_app_with_ui_language("ui-custom-tags", "en");
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 760.0));
     settle(&mut h);
@@ -4434,7 +4434,7 @@ fn customize_tags_makes_a_tag_that_goes_on_a_line() {
     h.run_steps(2);
     h.get_by_label("♣").click();
     h.run_steps(2);
-    h.get_by_label("Font Color").click();
+    h.get_by_role_and_label(egui::accesskit::Role::ComboBox, "Font Colour").click();
     h.run_steps(2);
     h.get_by_label("Red").click();
     h.run_steps(2);

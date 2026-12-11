@@ -2380,3 +2380,9 @@
 @id	ui.file_share	Udostępnij
 @id	ui.file_export	Eksportuj
 @id	ui.file_about	O programie
+@id	ui.new_tag	Nowy tag
+@id	ui.new_tag_ellipsis	Nowy tag...
+@id	ui.modify_tag	Modyfikuj tag
+@id	ui.modify_tag_ellipsis	Modyfikuj tag...
+@id	ui.display_name	Wy?wietlana nazwa:
+@id	ui.remove_tag	Usu? tag

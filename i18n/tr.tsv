@@ -2380,3 +2380,9 @@
 @id	ui.file_share	Paylaş
 @id	ui.file_export	Dışa aktar
 @id	ui.file_about	Hakkında
+@id	ui.new_tag	Yeni etiket
+@id	ui.new_tag_ellipsis	Yeni etiket...
+@id	ui.modify_tag	Etiketi de?i?tir
+@id	ui.modify_tag_ellipsis	Etiketi de?i?tir...
+@id	ui.display_name	G?r?nen ad:
+@id	ui.remove_tag	Etiketi kald?r

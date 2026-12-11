@@ -1152,6 +1152,12 @@
 @id	ui.move_name_down	$$$Move {name} down@@@
 @id	ui.remove_name	$$$Remove {name}@@@
 @id	ui.new_tag_name	$$$New tag name@@@
+@id	ui.new_tag	$$$New Tag@@@
+@id	ui.new_tag_ellipsis	$$$New Tag...@@@
+@id	ui.modify_tag	$$$Modify Tag@@@
+@id	ui.modify_tag_ellipsis	$$$Modify Tag...@@@
+@id	ui.display_name	$$$Display name:@@@
+@id	ui.remove_tag	$$$Remove tag@@@
 @id	ui.add_tag	$$$Add tag@@@
 @id	ui.tag_name_added	$$$Tag {name} added@@@
 @id	ui.tag_name_removed	$$$Tag {name} removed; lines that had it keep their words@@@

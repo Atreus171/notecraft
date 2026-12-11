@@ -2380,3 +2380,9 @@
 @id	ui.file_share	Freigeben
 @id	ui.file_export	Exportieren
 @id	ui.file_about	Info
+@id	ui.new_tag	Neues Tag
+@id	ui.new_tag_ellipsis	Neues Tag...
+@id	ui.modify_tag	Tag ?ndern
+@id	ui.modify_tag_ellipsis	Tag ?ndern...
+@id	ui.display_name	Anzeigename:
+@id	ui.remove_tag	Tag entfernen

@@ -793,7 +793,10 @@ fn create_node_inner(
     let written = (|| -> Result<()> {
         if kind == NodeKind::Page {
             let (format, _) = effective_format(Some(parent), explicit, settings);
-            let locale = settings.get("ui_language").unwrap_or_default();
+            let locale = settings
+                .get("ui_language")
+                .filter(|value| !value.trim().is_empty() && !value.eq_ignore_ascii_case("auto"))
+                .unwrap_or_else(|| sys_locale::get_locale().unwrap_or_default());
             let body = match format {
                 PageFormat::Html => templates::html_page_for_locale(page_title, &id, order, &now, &locale),
                 PageFormat::Cmgfm => templates::markdown_page_for_locale(page_title, &id, order, &now, &locale),

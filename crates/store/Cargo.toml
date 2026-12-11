@@ -19,6 +19,7 @@ notecraft-search = { workspace = true }
 # Only to tell an ink file from an ordinary picture by its namespace.
 notecraft-ink = { workspace = true }
 log = { workspace = true }
+sys-locale = "0.3"
 # Clears what a password-protected section held from memory once it is done with (issue #523).
 zeroize = "1"
 

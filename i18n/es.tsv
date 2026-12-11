@@ -2380,3 +2380,9 @@
 @id	ui.file_share	Compartir
 @id	ui.file_export	Exportar
 @id	ui.file_about	Acerca de
+@id	ui.new_tag	Nueva etiqueta
+@id	ui.new_tag_ellipsis	Nueva etiqueta...
+@id	ui.modify_tag	Modificar etiqueta
+@id	ui.modify_tag_ellipsis	Modificar etiqueta...
+@id	ui.display_name	Nombre mostrado:
+@id	ui.remove_tag	Eliminar etiqueta

@@ -1152,6 +1152,12 @@
 @id	ui.move_name_down	Mover {name} para baixo
 @id	ui.remove_name	Remover {name}
 @id	ui.new_tag_name	Nome da nova etiqueta
+@id	ui.new_tag	Nova etiqueta
+@id	ui.new_tag_ellipsis	Nova etiqueta...
+@id	ui.modify_tag	Modificar etiqueta
+@id	ui.modify_tag_ellipsis	Modificar etiqueta...
+@id	ui.display_name	Nome exibido:
+@id	ui.remove_tag	Remover etiqueta
 @id	ui.add_tag	Adicionar etiqueta
 @id	ui.tag_name_added	Etiqueta {name} adicionada
 @id	ui.tag_name_removed	Etiqueta {name} removida; as linhas que a tinham mantêm suas palavras

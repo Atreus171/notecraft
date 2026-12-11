@@ -2380,3 +2380,9 @@
 @id	ui.file_share	Dela
 @id	ui.file_export	Exportera
 @id	ui.file_about	Om
+@id	ui.new_tag	Ny tagg
+@id	ui.new_tag_ellipsis	Ny tagg...
+@id	ui.modify_tag	?ndra tagg
+@id	ui.modify_tag_ellipsis	?ndra tagg...
+@id	ui.display_name	Visningsnamn:
+@id	ui.remove_tag	Ta bort tagg
